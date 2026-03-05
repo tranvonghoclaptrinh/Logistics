@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiChain Pro - Hệ thống Fulfillment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand"><i data-lucide="package-check"></i> LOGICHAIN</div>
+        
+        <div class="nav-group">
+            <p class="nav-label">Hoạt động chính</p>
+            <div class="nav-item" onclick="switchView('orders', this)"><i data-lucide="shopping-cart"></i> <span>Quản lý Đơn hàng</span></div>
+            <div class="nav-item" onclick="switchView('fulfillment', this)"><i data-lucide="factory"></i> <span>Fulfillment</span></div>
+            <div class="nav-item active" onclick="switchView('inventory', this)"><i data-lucide="boxes"></i> <span>Quản lý Kho</span></div>
+        </div>
+
+        <div class="nav-group">
+            <p class="nav-label">Logistics</p>
+            <div class="nav-item" onclick="switchView('shipments', this)"><i data-lucide="truck"></i> <span>Vận chuyển (LGS)</span></div>
+            <div class="nav-item" onclick="switchView('inbound', this)"><i data-lucide="download-cloud"></i> <span>Nhập hàng Inbound</span></div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <div>
+                <h1 id="view-title">Quản lý Kho</h1>
+                <p id="view-subtitle" style="color: var(--text-muted);">Dữ liệu tồn kho thực tế tại các điểm lưu kho.</p>
+            </div>
+            <button class="btn btn-primary" onclick="toast('Tính năng tạo mới đang được kết nối cơ sở dữ liệu...')"><i data-lucide="plus"></i> Tạo mới</button>
+        </header>
+
+        <section class="stats-grid" id="stats-section"></section>
+
+        <div class="content-card">
+            <div class="table-toolbar">
+                <div class="search-wrapper">
+                    <i data-lucide="search" size="16"></i>
+                    <input type="text" id="mainSearch" placeholder="Tìm kiếm nhanh trên bảng này..." onkeyup="filterTable(this.value)">
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <div class="dropdown">
+                        <button class="btn btn-ghost"><i data-lucide="filter"></i> Lọc trạng thái</button>
+                        <div class="dropdown-content" id="filterOptions">
+                            <!-- Options rendered dynamically -->
+                        </div>
+                    </div>
+                    <button class="btn btn-ghost" onclick="exportToCSV()"><i data-lucide="download"></i> Xuất CSV</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="dataTable">
+                    <thead><tr id="tableHead"></tr></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="notification"></div>
+
+
+    <script src="js/script.js"></script>
+</body>
+</html>
